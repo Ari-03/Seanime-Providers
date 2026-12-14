@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Pal-droid/Seanime-Android/main/images/seanime.png" width="80px"/>
+  <img src="https://raw.githubusercontent.com/Pal-droid/Seanime-Android/main/images/seanime.png" width="100px"/>
 </p>
 
 <h1 align="center">Seanime Providers</h1>
@@ -29,21 +29,20 @@ This repository contains custom <strong><a href="https://github.com/5rahim/seani
 ## Repository Structure
 
 ```
+api/
+└── check.js                     # Marketplace extension checker API
 src/
-├── anime/
-│   └── animeheaven/
-|       ├── ...
-|        ...
-└── manga/
-    ├── mangafreak/
-    │   ├── provider.js
-    │   ├── README.md
-    │   ├── manga-provider.d.ts
-    │   └── manifest.json
-    └── .../
+├── anime/                       # Anime providers
+│   ├── online-streaming-provider.d.ts
+│   └── shiro/
+│       ├── provider.js
+│       └── manifest.json
+└── manga/                       # Manga providers
+    ├── manga-provider.d.ts
+    └── mangafreak/
         ├── provider.js
-        ├── ....
-         ...
+        ├── README.md
+        └── manifest.json
 ```
 
 ---
@@ -75,8 +74,6 @@ https://raw.githubusercontent.com/pal-droid/seanime-providers/main/src/manga/man
 
 ## Where can I find the manifest URLs?
 
-[Click here](https://github.com/Pal-droid/Seanime-Providers/tree/main/marketplace/README.md) to see full list of extensions
-
 [Click here](https://seanime-contributions.github.io/Seanime-Providers/) to visit the extensions Marketplace
 
 [Click here](https://github.com/Seanime-contributions/Seanime-Providers/blob/main/src/other/README.md) to see the full list of contributors-maintained external extensions.
@@ -88,6 +85,12 @@ https://raw.githubusercontent.com/pal-droid/seanime-providers/main/src/manga/man
 <img src="https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/uptime_preview.jpg" />
 
 Use **[this page](https://seanime-contributions.github.io/Seanime-Providers/down-detector.html)** to test selected anime and manga extensions with a search query. Returns search, chapter/episodes & stream/page availability.
+
+---
+
+## Want to contribute?
+
+See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for provider and plugin guidelines, marketplace tags, testing commands, and pull request requirements.
 
 ---
 
@@ -114,14 +117,19 @@ Or
 
 * [Dantotsu](https://discord.gg/MSJvfJzS7R) *(The Anilist activity plugin is inspired by Dantotsu's stories feature.)*
 
+* [EncDecEndpoints](https://github.com/smy778/EncDecEndpoints) — [By smy778](https://github.com/smy778) *(Used by the MegaPlay online streaming extension)*
+
 ### Contributors
 
 <p align="center">
-  <a href="https://github.com/yerasuu"><img src="https://avatars.githubusercontent.com/u/5020678?v=4" width="64" alt="yerasuu"></a>&nbsp;&nbsp;
-  <a href="https://github.com/Ari-03"><img src="https://avatars.githubusercontent.com/u/64171580?v=4" width="64" alt="Ari-03"></a>&nbsp;&nbsp;
-  <a href="https://github.com/Rafou376"><img src="https://avatars.githubusercontent.com/u/108695858?v=4" width="64" alt="Rafou376"></a>&nbsp;&nbsp;
-  <a href="https://github.com/mohaisreal"><img src="https://avatars.githubusercontent.com/u/72509835?v=4" width="64" alt="mohaisreal"></a>&nbsp;&nbsp;
+  <a href="https://github.com/yerasuu"><img src="https://avatars.githubusercontent.com/u/5020678?v=4" width="64" alt="yerasuu"></a>
+  <a href="https://github.com/Ari-03"><img src="https://avatars.githubusercontent.com/u/64171580?v=4" width="64" alt="Ari-03"></a>
+  <a href="https://github.com/Rafou376"><img src="https://avatars.githubusercontent.com/u/108695858?v=4" width="64" alt="Rafou376"></a>
+  <a href="https://github.com/mohaisreal"><img src="https://avatars.githubusercontent.com/u/72509835?v=4" width="64" alt="mohaisreal"></a>
   <a href="https://github.com/dip-land"><img src="https://avatars.githubusercontent.com/u/82669765?v=4" width="64" alt="dip-land"></a>
+  <a href="https://github.com/LostMorality"><img src="https://avatars.githubusercontent.com/u/187643700?v=4" width="64" alt="LostMorality"></a>
+  <a href="https://github.com/animesfhd"><img src="https://avatars.githubusercontent.com/u/336853658?v=4" width="64" alt="animesfhd"></a>
+  <a href="https://github.com/AbnormallyGrim"><img src="https://avatars.githubusercontent.com/u/344536500?v=4" width="64" alt="AbnormallyGrim"></a>
 </p>
 
 ---
@@ -130,6 +138,8 @@ Or
 
 - [License](./LICENSE)
 
-### Other related projects (Made by me)
+### Other related projects
 
-- [Seanime Android](https://github.com/Pal-droid/seanime-android) ***DEPRECATED***
+- [Seanime Mobile](https://github.com/Lampe332/seanime-mobile) *(Fork of the original [Seanime Android](https://github.com/Seanime-contributions/Seanime-Android) port)*
+
+<img src="https://raw.githubusercontent.com/Lampe332/seanime-mobile/refs/heads/main/docs/images/readme/intro.gif" />

@@ -9,7 +9,12 @@
     "language": "javascript",
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mangabuddy.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "fast sources",
+      "large library",
+      "stable sources"
+    ]
   },
   {
     "id": "donghuastream",
@@ -21,7 +26,11 @@
     "language": "javascript",
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/donghuastream.jpeg",
-    "website": ""
+    "website": "",
+    "tags": [
+      "sub only",
+      "donghua"
+    ]
   },
   {
     "id": "mangahub",
@@ -33,7 +42,42 @@
     "language": "javascript",
     "lang": "ru",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mangahub.ico",
-    "website": ""
+    "website": "",
+    "tags": [
+      "fast sources",
+      "stable sources"
+    ]
+  },
+  {
+    "id": "mangatown",
+    "name": "MangaTown",
+    "description": "MangaTown manga provider for Seanime",
+    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/src/manga/mangatown/manifest.json",
+    "author": "Pal",
+    "type": "manga-provider",
+    "language": "javascript",
+    "lang": "en",
+    "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mangatown.png",
+    "website": "https://www.mangatown.com",
+    "tags": [
+      "large library"
+    ]
+  },
+  {
+    "id": "manhuaplus",
+    "name": "ManhuaPlus",
+    "description": "ManhuaPlus manga provider for Seanime",
+    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/src/manga/manhuaplus/manifest.json",
+    "author": "Pal",
+    "type": "manga-provider",
+    "language": "javascript",
+    "lang": "en",
+    "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/manhuaplus.png",
+    "website": "https://manhuaplus.top",
+    "tags": [
+      "fast sources",
+      "manhua"
+    ]
   },
   {
     "id": "mangakatana",
@@ -45,7 +89,10 @@
     "language": "javascript",
     "lang": "en",
     "icon": "https://mangakatana.com/static/img/fav.png",
-    "website": "https://mangakatana.com"
+    "website": "https://mangakatana.com",
+    "tags": [
+      "stable sources"
+    ]
   },
   {
     "id": "animeav1",
@@ -57,19 +104,10 @@
     "language": "javascript",
     "lang": "es",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/animeav1.png",
-    "website": ""
-  },
-  {
-    "id": "anidb",
-    "name": "AniDB",
-    "description": "AniDB is an Anime provider for english sub & dub for Seanime",
-    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/src/anime/anidb/manifest.json",
-    "author": "Pal",
-    "type": "onlinestream-provider",
-    "language": "javascript",
-    "lang": "en",
-    "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/anidb.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "sub & dub"
+    ]
   },
   {
     "id": "atsumaru",
@@ -81,7 +119,10 @@
     "language": "javascript",
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/atsumaru.ico",
-    "website": ""
+    "website": "",
+    "tags": [
+      "stable sources"
+    ]
   },
   {
     "id": "animesamamanga",
@@ -93,7 +134,11 @@
     "language": "javascript",
     "lang": "fr",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/animesama.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "fast sources",
+      "stable sources"
+    ]
   },
   {
     "id": "lelmanga",
@@ -105,7 +150,8 @@
     "language": "javascript",
     "lang": "fr",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/lelmanga.png",
-    "website": ""
+    "website": "",
+    "tags": []
   },
   {
     "id": "taiyo",
@@ -117,7 +163,8 @@
     "language": "javascript",
     "lang": "pt",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/taiyo.jpeg",
-    "website": ""
+    "website": "",
+    "tags": []
   },
   {
     "id": "asurascans",
@@ -129,7 +176,10 @@
     "language": "javascript",
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/asurascans.webp",
-    "website": ""
+    "website": "",
+    "tags": [
+      "manhwa"
+    ]
   },
   {
     "id": "kuramanga",
@@ -141,19 +191,10 @@
     "language": "javascript",
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/kuramanga.ico",
-    "website": ""
-  },
-  {
-    "id": "ravenscans",
-    "name": "RavenScans",
-    "description": "RavenScans is a manga provider for Seanime",
-    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/refs/heads/main/src/manga/ravenscans/manifest.json",
-    "author": "Pal",
-    "type": "manga-provider",
-    "language": "javascript",
-    "lang": "en",
-    "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/ravenscans.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "manhwa"
+    ]
   },
   {
     "id": "mangabats",
@@ -165,7 +206,10 @@
     "language": "javascript",
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mangabats.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "large library"
+    ]
   },
   {
     "id": "hentaisaturn",
@@ -177,7 +221,11 @@
     "language": "typescript",
     "lang": "it",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/hentaisaturn.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "nsfw",
+      "sub & dub"
+    ]
   },
   {
     "id": "animeunitymirror",
@@ -189,7 +237,11 @@
     "language": "javascript",
     "lang": "it",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/animeunity.webp",
-    "website": ""
+    "website": "",
+    "tags": [
+      "fast sources",
+      "stable sources"
+    ]
   },
   {
     "id": "animesaturnmirror",
@@ -201,7 +253,10 @@
     "language": "javascript",
     "lang": "it",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/animesaturn.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "sub & dub"
+    ]
   },
   {
     "id": "animegg",
@@ -213,7 +268,12 @@
     "language": "javascript",
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/public/animegg.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "large library",
+      "stable sources",
+      "sub & dub"
+    ]
   },
   {
     "id": "anitube",
@@ -225,31 +285,10 @@
     "language": "typescript",
     "lang": "pt",
     "icon": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/public/anitube.png",
-    "website": ""
-  },
-  {
-    "id": "aniworld",
-    "name": "AniWorld",
-    "description": "AniWorld is an online streaming provider for german dubs.",
-    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/src/anime/aniworld/manifest.json",
-    "author": "Pal",
-    "type": "onlinestream-provider",
-    "language": "typescript",
-    "lang": "de",
-    "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/aniworld.png",
-    "website": ""
-  },
-  {
-    "id": "animetoast",
-    "name": "AnimeToast",
-    "description": "AnimeToast is an online streaming provider for german anime.",
-    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/src/anime/animetoast/manifest.json",
-    "author": "Pal",
-    "type": "onlinestream-provider",
-    "language": "typescript",
-    "lang": "de",
-    "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/animetoast.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "sub & dub"
+    ]
   },
   {
     "id": "animeheaven",
@@ -261,19 +300,10 @@
     "language": "javascript",
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/animeheaven.png",
-    "website": ""
-  },
-  {
-    "id": "agefans",
-    "name": "AgeFans",
-    "description": "AgeFans is an online streaming provider for chinese sub anime",
-    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/src/anime/agefans/manifest.json",
-    "author": "Pal",
-    "type": "onlinestream-provider",
-    "language": "javascript",
-    "lang": "zh",
-    "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/agefans.ico",
-    "website": ""
+    "website": "",
+    "tags": [
+      "sub only"
+    ]
   },
   {
     "id": "hentaiworld",
@@ -285,7 +315,11 @@
     "language": "typescript",
     "lang": "it",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/hentaiworld.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "nsfw",
+      "sub & dub"
+    ]
   },
   {
     "id": "mynimeku",
@@ -297,7 +331,10 @@
     "language": "typescript",
     "lang": "id",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mynimeku.jpg",
-    "website": ""
+    "website": "",
+    "tags": [
+      "sub only"
+    ]
   },
   {
     "id": "nontonanime",
@@ -309,7 +346,11 @@
     "language": "typescript",
     "lang": "id",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/nontonanime.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "sub only",
+      "donghua"
+    ]
   },
   {
     "id": "mangaworldadult",
@@ -321,7 +362,12 @@
     "language": "typescript",
     "lang": "it",
     "icon": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/public/MangaWorld.jpeg",
-    "website": ""
+    "website": "",
+    "tags": [
+      "nsfw",
+      "fast sources",
+      "stable sources"
+    ]
   },
   {
     "id": "mangafreak",
@@ -333,7 +379,11 @@
     "language": "javascript",
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mangafreak.jpeg",
-    "website": ""
+    "website": "",
+    "tags": [
+      "fast sources",
+      "stable sources"
+    ]
   },
   {
     "id": "LN-reader",
@@ -345,7 +395,11 @@
     "language": "typescript",
     "lang": "EN",
     "icon": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/refs/heads/main/public/ln.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "anilist",
+      "misc"
+    ]
   },
   {
     "id": "snow-effect",
@@ -357,7 +411,10 @@
     "language": "javascript",
     "lang": "EN",
     "icon": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/refs/heads/main/public/seanime-xmas.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "misc"
+    ]
   },
   {
     "id": "characters-info-plus",
@@ -369,7 +426,11 @@
     "language": "typescript",
     "lang": "MULTI",
     "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/main/public/char-plus-info.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "anilist",
+      "enhancements"
+    ]
   },
   {
     "id": "antiseeding",
@@ -381,19 +442,25 @@
     "language": "typescript",
     "lang": "EN",
     "icon": "",
-    "website": ""
+    "website": "",
+    "tags": [
+      "enhancements"
+    ]
   },
   {
     "id": "anime-news",
     "name": "Anime News",
-    "description": "Get Anime news in your Seanime instance!",
-    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/aninewsnet-seanime/refs/heads/main/manifest.json",
+    "description": "Read the latest Anime News Network headlines in a dedicated WebView.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/plugins/animenewsnetwork/manifest.json",
     "author": "SyntaxSama & Pal",
     "type": "plugin",
     "language": "typescript",
     "lang": "EN",
-    "icon": "https://raw.githubusercontent.com/Pal-droid/aninewsnet-seanime/refs/heads/main/animenewsnetwork.png",
-    "website": ""
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/animenewsnetwork.png",
+    "website": "",
+    "tags": [
+      "misc"
+    ]
   },
   {
     "id": "cookie-clicker",
@@ -405,7 +472,10 @@
     "language": "typescript",
     "lang": "EN",
     "icon": "",
-    "website": ""
+    "website": "",
+    "tags": [
+      "misc"
+    ]
   },
   {
     "id": "anilist-activity",
@@ -417,19 +487,11 @@
     "language": "typescript",
     "lang": "MULTI",
     "icon": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/refs/heads/main/public/anilist.ico",
-    "website": ""
-  },
-  {
-    "id": "account-switcher",
-    "name": "Account Switcher",
-    "description": "Allows you to switch between multiple AniList accounts swiftly.",
-    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/refs/heads/main/src/plugins/acc-switcher-al/manifest.json",
-    "author": "FracturedSora & Pal",
-    "type": "plugin",
-    "language": "typescript",
-    "lang": "MULTI",
-    "icon": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/refs/heads/main/public/anilist.ico",
-    "website": ""
+    "website": "",
+    "tags": [
+      "anilist",
+      "misc"
+    ]
   },
   {
     "id": "komiku",
@@ -441,7 +503,11 @@
     "language": "javascript",
     "lang": "id",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/komiku.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "fast sources",
+      "stable sources"
+    ]
   },
   {
     "id": "mynimekumanga",
@@ -453,7 +519,8 @@
     "language": "javascript",
     "lang": "id",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mynimeku.jpg",
-    "website": ""
+    "website": "",
+    "tags": []
   },
   {
     "id": "comix",
@@ -477,7 +544,23 @@
     "language": "typescript",
     "lang": "multi",
     "icon": "",
-    "website": ""
+    "website": "",
+    "tags": [
+      "enhancements"
+    ]
+  },
+  {
+    "id": "download-memory",
+    "name": "Download Memory",
+    "description": "Remembers every episode you have already downloaded so the Auto Downloader does not grab it again after Shoko, Sonarr or a rename script moves it out of your library",
+    "manifestURI": "https://raw.githubusercontent.com/Ari-03/Seanime-Providers/main/src/plugins/download-memory/manifest.json",
+    "author": "Ari-03",
+    "type": "plugin",
+    "language": "typescript",
+    "lang": "multi",
+    "icon": "",
+    "website": "",
+    "tags": []
   },
   {
     "id": "download-memory",
@@ -501,7 +584,10 @@
     "language": "typescript",
     "lang": "multi",
     "icon": "https://raw.githubusercontent.com/pal-droid/Seanime-Providers/main/public/oneko.png",
-    "website": ""
+    "website": "",
+    "tags": [
+      "misc"
+    ]
   },
   {
     "id": "ui-translation",
@@ -512,19 +598,10 @@
     "language": "typescript",
     "lang": "multi",
     "icon": "",
-    "website": ""
-  },
-  {
-    "id": "anilist-notifications",
-    "name": "AniList Notifications",
-    "description": "View your AniList notifications.",
-    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/plugins/anilist-notifications/manifest.json",
-    "author": "Pal",
-    "type": "plugin",
-    "language": "typescript",
-    "lang": "multi",
-    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/anilist.ico",
-    "website": ""
+    "website": "",
+    "tags": [
+      "enhancements"
+    ]
   },
   {
     "id": "shademanga",
@@ -536,7 +613,8 @@
     "language": "typescript",
     "lang": "es",
     "icon": "https://raw.githubusercontent.com/yerasuu/My-Seanime-Providers/main/shademanga/icon.png",
-    "website": "https://shademanga.com/"
+    "website": "https://shademanga.com/",
+    "tags": []
   },
   {
     "id": "dipland-mangaball",
@@ -548,7 +626,11 @@
     "language": "typescript",
     "lang": "multi",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mangaball.png",
-    "website": "https://mangaball.net/"
+    "website": "https://mangaball.net/",
+    "tags": [
+      "large library",
+      "scanlator hub"
+    ]
   },
   {
     "id": "dipland-mangafire",
@@ -560,7 +642,11 @@
     "language": "typescript",
     "lang": "multi",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mangafire.png",
-    "website": "https://mangafire.to/"
+    "website": "https://mangafire.to/",
+    "tags": [
+      "large library",
+      "scanlator hub"
+    ]
   },
   {
     "id": "dipland-mangadot",
@@ -572,7 +658,11 @@
     "language": "typescript",
     "lang": "multi",
     "icon": "https://raw.githubusercontent.com/pal-droid/seanime-providers/refs/heads/main/public/mangadot.png",
-    "website": "https://mangadot.net/"
+    "website": "https://mangadot.net/",
+    "tags": [
+      "large library",
+      "scanlator hub"
+    ]
   },
   {
     "id": "shiro",
@@ -584,7 +674,12 @@
     "language": "javascript",
     "lang": "en",
     "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/main/public/shiro.ico",
-    "website": "https://shiro.so/"
+    "website": "https://anv.to/",
+    "tags": [
+      "fast sources",
+      "large library",
+      "anilist"
+    ]
   },
   {
     "id": "xcomic",
@@ -595,6 +690,265 @@
     "type": "manga-provider",
     "language": "javascript",
     "lang": "en",
-    "website": "https://xcomic.me/"
+    "website": "https://xcomic.me/",
+    "tags": [
+      "fast sources",
+      "large library",
+      "stable sources"
+    ]
+  },
+  {
+    "id": "fanfox",
+    "name": "FanFox",
+    "description": "FanFox is a manga provider for Seanime",
+    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/refs/heads/main/src/manga/fanfox/manifest.json",
+    "author": "Pal",
+    "type": "manga-provider",
+    "language": "javascript",
+    "lang": "en",
+    "icon": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/refs/heads/main/public/fanfox.png",
+    "website": "",
+    "tags": [
+      "fast sources",
+      "stable sources"
+    ]
+  },
+  {
+    "id": "animeunion",
+    "name": "AnimeUnion",
+    "description": "AnimeUnion search and streaming with available subtitle and dub episode sources.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/anime/animeunion/manifest.json",
+    "author": "Pal",
+    "type": "onlinestream-provider",
+    "language": "javascript",
+    "lang": "it",
+    "icon": "https://animeunion.tv/favicon.ico",
+    "website": "https://animeunion.tv",
+    "tags": [
+      "fast sources",
+      "sub & dub"
+    ]
+  },
+  {
+    "id": "animetvplus",
+    "name": "AniTVPlus",
+    "description": "Search anime on AniTVPlus and stream available episodes with HLS playback and subtitle metadata.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/anime/animetvplus/manifest.json",
+    "author": "Pal",
+    "type": "onlinestream-provider",
+    "language": "javascript",
+    "lang": "multi",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/main/public/animetvplus.png",
+    "website": "https://animetvplus.xyz/",
+    "tags": [
+      "fast sources",
+      "sub & dub",
+      "dubtitles"
+    ]
+  },
+  {
+    "id": "waifu-dex",
+    "name": "WaifuDex",
+    "description": "Browse Danbooru anime imageboard posts with SFW/NSFW ratings, images, GIFs, WebM, and MP4 playback.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/plugins/WaifuDex/manifest.json",
+    "author": "Pal",
+    "type": "plugin",
+    "language": "javascript",
+    "lang": "multi",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/waifudex.jpg",
+    "website": "https://danbooru.donmai.us/",
+    "tags": [
+      "nsfw"
+    ]
+  },
+  {
+    "id": "shonen",
+    "name": "Shonen",
+    "description": "Shonen.to sub anime search and streaming provider.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/anime/shonen/manifest.json",
+    "author": "Pal",
+    "type": "onlinestream-provider",
+    "language": "javascript",
+    "lang": "multi",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/shonen.png",
+    "website": "https://shonen.to",
+    "tags": [
+      "sub only"
+    ]
+  },
+  {
+    "id": "mangastash",
+    "name": "MangaStash",
+    "description": "Search MangaStash and read manga chapters in English.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/manga/mangastash/manifest.json",
+    "author": "Pal",
+    "type": "manga-provider",
+    "language": "javascript",
+    "lang": "en",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/mangastash.ico",
+    "website": "https://mangastash.org",
+    "tags": [
+      "large library"
+    ]
+  },
+  {
+    "id": "chikari",
+    "name": "Chikari",
+    "description": "Chikari manga provider for Seanime",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/manga/chikari/manifest.json",
+    "author": "Pal",
+    "type": "manga-provider",
+    "language": "javascript",
+    "lang": "en",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/chikari.png",
+    "website": "https://chikari.moe/",
+    "tags": [
+      "fast sources"
+    ]
+  },
+  {
+    "id": "megaplay",
+    "name": "Megaplay",
+    "description": "Megaplay is an AniList-backed online streaming provider for subbed and dubbed anime.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/anime/megaplay/manifest.json",
+    "author": "Pal",
+    "type": "onlinestream-provider",
+    "language": "javascript",
+    "lang": "multi",
+    "icon": "https://megaplay.buzz/favicon.ico",
+    "website": "https://megaplay.buzz/",
+    "tags": [
+      "fast sources",
+      "anilist",
+      "sub & dub",
+      "large library"
+    ]
+  },
+  {
+    "id": "zokoanime",
+    "name": "ZokoAnime",
+    "description": "ZokoAnime is an AniList-backed MAL ID online streaming provider for subbed and dubbed anime.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/anime/zokoanime/manifest.json",
+    "author": "Pal",
+    "type": "onlinestream-provider",
+    "language": "javascript",
+    "lang": "multi",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/zokoanime.png",
+    "website": "https://zokoanime.video/",
+    "tags": [
+      "fast sources",
+      "dubtitles",
+      "anilist",
+      "sub & dub"
+    ]
+  },
+  {
+    "id": "megavid",
+    "name": "Megavid",
+    "description": "Megavid is an AniList-backed online streaming provider for subbed and dubbed anime with MAL fallback support.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/anime/megavid/manifest.json",
+    "author": "Pal",
+    "type": "onlinestream-provider",
+    "language": "javascript",
+    "lang": "multi",
+    "icon": "",
+    "website": "https://megavid.buzz/",
+    "tags": [
+      "dubtitles",
+      "anilist",
+      "sub & dub"
+    ]
+  },
+  {
+    "id": "animotvslash",
+    "name": "AnimoTVSlash",
+    "description": "AnimoTVSlash is an online streaming provider for subbed anime in english",
+    "manifestURI": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/src/anime/animotvslash/manifest.json",
+    "author": "Pal",
+    "type": "onlinestream-provider",
+    "language": "javascript",
+    "lang": "en",
+    "icon": "https://raw.githubusercontent.com/Pal-droid/Seanime-Providers/main/public/animotvslash.png",
+    "website": "https://animotvslash.org/",
+    "tags": [
+      "sub only"
+    ]
+  },
+  {
+    "id": "animesfhd",
+    "name": "AnimesFHD",
+    "description": "AnimesFHD is an online streaming provider for Brazilian Portuguese anime, subbed and dubbed.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/main/src/anime/animesfhd/manifest.json",
+    "author": "animesfhd",
+    "type": "onlinestream-provider",
+    "language": "javascript",
+    "lang": "pt-BR",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/main/public/animesfhd.png",
+    "website": "https://animesfhd.net/",
+    "tags": [
+      "sub & dub",
+      "large library"
+    ]
+  },
+  {
+    "id": "konomi-moe",
+    "name": "Konomi.moe",
+    "description": "Personalised anime recommendations learned from your own preferences.",
+    "manifestURI": "https://raw.githubusercontent.com/AbnormallyGrim/konomi-moe/refs/heads/main/seanime/release/konomi-moe.json",
+    "author": "AbnormallyGrim",
+    "type": "plugin",
+    "language": "javascript",
+    "lang": "en",
+    "icon": "https://raw.githubusercontent.com/AbnormallyGrim/konomi-moe/refs/heads/main/seanime/release/konomi-moe.png",
+    "website": "https://github.com/AbnormallyGrim/konomi-moe",
+    "tags": [
+      "anilist",
+      "enhancements"
+    ]
+  },
+  {
+    "id": "swarm",
+    "name": "Swarm",
+    "description": "Search and read manga from Swarm.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/manga/swarm/manifest.json",
+    "author": "Pal",
+    "type": "manga-provider",
+    "language": "javascript",
+    "lang": "multi",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/swarm.png",
+    "website": "https://swarm.ws/",
+    "tags": [
+      "scanlator hub"
+    ]
+  },
+  {
+    "id": "zinmanga",
+    "name": "ZinManga",
+    "description": "Search and read English manga from ZinManga.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/manga/zinmanga/manifest.json",
+    "author": "Pal",
+    "type": "manga-provider",
+    "language": "javascript",
+    "lang": "en",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/zinmanga.jpeg",
+    "website": "https://www.zinmanga.net/",
+    "tags": [
+      "large library"
+    ]
+  },
+  {
+    "id": "oriyami",
+    "name": "OriYami",
+    "description": "Search and read manga from OriYami.",
+    "manifestURI": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/src/manga/oriyami/manifest.json",
+    "author": "Pal",
+    "type": "manga-provider",
+    "language": "javascript",
+    "lang": "en",
+    "icon": "https://raw.githubusercontent.com/Seanime-contributions/Seanime-Providers/refs/heads/main/public/oriyami.jpeg",
+    "website": "https://oriyami.com/",
+    "tags": [
+      "large library"
+    ]
   }
 ]

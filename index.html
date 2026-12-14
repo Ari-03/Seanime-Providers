@@ -63,7 +63,7 @@
       .hero-note { border-top: 1px solid var(--ink); padding-top: 14px; color: var(--muted); font-size: 13px; }
       .hero-note strong { color: var(--ink); display: block; margin-bottom: 4px; }
       .toolbar { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; }
-      .search-row { display: grid; grid-template-columns: minmax(220px, 1fr) 190px 190px auto; gap: 10px; }
+      .search-row { display: grid; grid-template-columns: minmax(220px, 1fr) 170px 170px 170px auto; gap: 10px; }
       .field { position: relative; }
       .field input, .field select { width: 100%; height: 44px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--panel); color: var(--ink); padding: 0 13px; outline: none; transition: .18s ease; }
       .field input { padding-left: 40px; }
@@ -86,6 +86,20 @@
       .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 18px 18px 12px; }
       .identity { min-width: 0; display: flex; align-items: center; gap: 12px; }
       .icon { width: 46px; height: 46px; flex: 0 0 46px; border: 1px solid var(--line); border-radius: 11px; object-fit: cover; background: var(--soft); }
+      .preview-carousel { padding: 0 18px 14px; }
+      .preview-frame { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 16 / 9; min-height: 174px; border: 1px solid var(--line); border-radius: 10px; background: #080808; }
+      .preview-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+      .preview-image { cursor: zoom-in; }
+      .preview-arrow { position: absolute; top: 50%; display: grid; place-items: center; width: 30px; height: 38px; transform: translateY(-50%); border: 1px solid rgba(255,255,255,.18); border-radius: 8px; background: rgba(8,8,8,.78); color: var(--ink); cursor: pointer; font-size: 22px; line-height: 1; transition: background .16s ease, opacity .16s ease; }
+      .preview-arrow:hover { background: rgba(38,38,36,.96); }
+      .preview-arrow:disabled { opacity: .35; cursor: default; }
+      .preview-arrow.prev { left: 8px; }
+      .preview-arrow.next { right: 8px; }
+      .preview-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; padding: 8px 2px 0; }
+      .preview-dots { display: flex; align-items: center; gap: 6px; }
+      .preview-dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: var(--line-strong); cursor: pointer; transition: width .16s ease, background .16s ease; }
+      .preview-dot[aria-current="true"] { width: 20px; background: var(--ink); }
+      .preview-count { color: var(--muted); font: 10px "DM Mono", ui-monospace, monospace; }
       .card h2 { margin: 0; font-size: 15px; letter-spacing: -.02em; overflow-wrap: anywhere; }
       .card-id { color: var(--muted); font-size: 11px; margin-top: 3px; overflow-wrap: anywhere; }
       .version { flex: 0 0 auto; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 7px; font-size: 10px; }
@@ -94,6 +108,8 @@
       .meta { display: flex; flex-wrap: wrap; gap: 6px; }
       .chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; color: var(--muted); font-size: 10px; }
       .chip b { color: var(--ink); font-weight: 600; }
+      .tag-chip { color: var(--ink); border-color: var(--line-strong); background: var(--soft); }
+      .tag-chip[data-tag="nsfw"] { color: #ffaaaa; border-color: var(--danger); background: rgba(212, 93, 93, .16); }
       .details { margin-top: 13px; border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 7px; }
       .detail { display: flex; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 11px; }
       .detail span:last-child { color: var(--ink); text-align: right; overflow-wrap: anywhere; }
@@ -110,6 +126,11 @@
       .footer-row a { text-underline-offset: 3px; }
       .modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(17, 17, 17, .55); opacity: 1; transition: opacity .2s; }
       .modal-backdrop.hidden { display: none; opacity: 0; }
+      .lightbox-backdrop { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: clamp(16px, 4vw, 56px); background: rgba(0, 0, 0, .9); }
+      .lightbox-backdrop.hidden { display: none; }
+      .lightbox-image { display: block; max-width: 100%; max-height: calc(100vh - 32px); object-fit: contain; border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: 0 24px 80px rgba(0, 0, 0, .55); }
+      .lightbox-close { position: fixed; top: 18px; right: 20px; width: 42px; height: 42px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--panel); color: var(--ink); cursor: pointer; font-size: 25px; line-height: 1; }
+      .lightbox-close:hover { background: var(--soft); }
       .modal { width: min(440px, 100%); background: var(--panel); border: 1px solid var(--ink); border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0,0,0,.2); padding: 22px; }
       .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
       .modal h2 { margin: 0; font-size: 16px; }
@@ -138,6 +159,7 @@
             <label class="field"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search name, description, author, version…" autocomplete="off" /></label>
             <label class="field"><select id="author-filter" aria-label="Filter by author"><option value="">All authors</option></select></label>
             <label class="field"><select id="language-filter" aria-label="Filter by language"><option value="">All languages</option></select></label>
+            <label class="field"><select id="tag-filter" aria-label="Filter by marketplace tag"><option value="">All tags</option></select></label>
             <button class="clear-btn" id="clear-filters" type="button">Clear filters</button>
           </div>
           <nav class="tabs" aria-label="Extension categories"><button class="tab active" data-category="all" type="button">All</button><button class="tab" data-category="plugin" type="button">Plugins</button><button class="tab" data-category="onlinestream-provider" type="button">Online streams</button><button class="tab" data-category="manga-provider" type="button">Manga</button><button class="tab" data-category="anime-torrent-provider" type="button">Torrents</button></nav>
@@ -154,12 +176,34 @@
     <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
       <div class="modal"><div class="modal-head"><h2 id="settings-title">Install settings</h2><button class="icon-btn" id="settings-close" type="button" aria-label="Close settings">×</button></div><p class="hero-copy" style="font-size:13px;margin:0">Choose the Seanime server that should receive installations.</p><label for="setting-uri">Server URI</label><input id="setting-uri" type="text" placeholder="http://localhost" /><label for="setting-port">Server port</label><input id="setting-port" type="text" placeholder="43211" /><div class="modal-actions"><button class="action" id="settings-cancel" type="button">Cancel</button><button class="action install" id="settings-save" type="button">Save settings</button></div></div>
     </div>
+    <div class="lightbox-backdrop hidden" id="screenshot-lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot preview">×</button>
+      <img class="lightbox-image" id="lightbox-image" alt="" />
+    </div>
 
     <script>
       const $ = (selector) => document.querySelector(selector);
       const $$ = (selector) => Array.from(document.querySelectorAll(selector));
       const placeholderDataUrl = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='#1d1d1b'/><path d='M50 34v32M34 50h32' stroke='#494946' stroke-width='3'/></svg>");
-      const state = { items: [], category: "all", query: "", author: "", language: "" };
+      const marketplaceTags = ["fast sources", "large library", "stable sources", "dubtitles", "anilist", "nsfw", "misc", "enhancements", "sub & dub", "sub only", "dub only", "manhwa"];
+      const state = { items: [], category: "all", query: "", author: "", language: "", tag: "" };
+      const previewFiles = [
+        "anilist-activities-1.jpg", "anilist-activities-2.png",
+        "anime-news-1.png", "anime-news-2.png",
+        "character-info-plus-1.jpg", "cookie-clicker-1.png",
+        "konomi-moe-1.png", "konomi-moe-2.png", "konomi-moe-3.png",
+        "ln-reader-1.png", "ln-reader-2.png", "ln-reader-3.png",
+        "waifudex-1.png",
+      ];
+      const previewSlugAliases = { "anilist-activity": "anilist-activities", "characters-info-plus": "character-info-plus", "waifu-dex": "waifudex" };
+      const previewsBySlug = previewFiles.reduce((groups, filename) => {
+        const match = filename.match(/^(.+)-(\d+)\.([a-z0-9]+)$/i);
+        if (!match) return groups;
+        const [, slug, order] = match;
+        (groups[slug.toLocaleLowerCase()] ||= []).push({ order: Number(order), src: `public/plugins-ss/${filename}` });
+        return groups;
+      }, {});
+      Object.values(previewsBySlug).forEach(previews => previews.sort((a, b) => a.order - b.order));
       const DEFAULT_URI = "http://localhost";
       const DEFAULT_PORT = "43211";
 
@@ -169,6 +213,8 @@
       function copyText(text) { navigator.clipboard?.writeText(text).then(() => showToast("Copied to clipboard")).catch(() => showToast("Copy failed", true)); }
       function valueText(value) { if (value === undefined || value === null || value === "") return "—"; if (Array.isArray(value)) return value.join(", "); if (typeof value === "object") return Object.entries(value).map(([key, val]) => `${key}: ${valueText(val)}`).join(" · "); return String(value); }
       function normalized(value) { return valueText(value).toLocaleLowerCase(); }
+      function normalizeLanguage(value) { return String(value || "").trim().toLowerCase(); }
+      function authorNames(value) { return String(value || "").split(/\s*&\s*/).map(name => name.trim()).filter(Boolean); }
       function typeLabel(type) { return ({ plugin: "Plugin", "onlinestream-provider": "Online stream", "manga-provider": "Manga", "anime-torrent-provider": "Torrent" })[type] || type || "Extension"; }
       function categoryMatches(item) { return state.category === "all" || item.type === state.category; }
 
@@ -178,7 +224,7 @@
       }
 
       function enrichItem(item, manifest) {
-        return { ...item, ...manifest, icon: manifest.icon || item.icon || "", name: item.name || item.id || "Unnamed", author: item.author || "Unknown", language: manifest.language || item.language || "Unknown", contentLanguage: manifest.lang || item.lang || "Unknown", version: manifest.version || item.version || "Unversioned", manifestLoaded: Object.keys(manifest).length > 0 };
+        return { ...item, ...manifest, icon: manifest.icon || item.icon || "", name: item.name || item.id || "Unnamed", author: item.author || "Unknown", language: manifest.language || item.language || "Unknown", contentLanguage: manifest.lang || item.lang || "Unknown", version: manifest.version || item.version || "Unversioned", tags: Array.isArray(item.tags) ? item.tags : [], manifestLoaded: Object.keys(manifest).length > 0 };
       }
 
       function updateSelect(select, values, label) {
@@ -191,8 +237,8 @@
       function currentItems() {
         const query = state.query.trim().toLocaleLowerCase();
         return state.items.filter(item => {
-          if (!categoryMatches(item) || (state.author && item.author !== state.author) || (state.language && item.contentLanguage !== state.language)) return false;
-          const haystack = [item.name, item.id, item.description, item.author, item.type, item.language, item.contentLanguage, item.version, item.website, item.episodeServers, item.supportsDub].map(normalized).join(" ");
+          if (!categoryMatches(item) || (state.author && !authorNames(item.author).includes(state.author)) || (state.language && normalizeLanguage(item.contentLanguage) !== normalizeLanguage(state.language)) || (state.tag && !item.tags.includes(state.tag))) return false;
+          const haystack = [item.name, item.id, item.description, item.author, item.type, item.language, item.contentLanguage, item.version, item.website, item.episodeServers, item.supportsDub, item.tags].map(normalized).join(" ");
           return !query || haystack.includes(query);
         });
       }
@@ -206,11 +252,103 @@
         return rows.slice(0, 6);
       }
 
+      function openScreenshotLightbox(src, alt, trigger) {
+        const lightbox = $("#screenshot-lightbox");
+        const image = $("#lightbox-image");
+        image.src = src;
+        image.alt = alt;
+        lightbox.returnFocusTo = trigger;
+        lightbox.classList.remove("hidden");
+        $("#lightbox-close").focus();
+      }
+
+      function closeScreenshotLightbox() {
+        const lightbox = $("#screenshot-lightbox");
+        if (lightbox.classList.contains("hidden")) return;
+        lightbox.classList.add("hidden");
+        $("#lightbox-image").removeAttribute("src");
+        lightbox.returnFocusTo?.focus();
+      }
+
+      function renderPreviewCarousel(item) {
+        const slug = String(item.id || "").toLocaleLowerCase();
+        const previews = previewsBySlug[previewSlugAliases[slug] || slug];
+        if (!previews?.length) return null;
+
+        const carousel = document.createElement("section");
+        carousel.className = "preview-carousel";
+        carousel.setAttribute("aria-label", `${item.name} screenshot previews`);
+        let current = 0;
+        const frame = document.createElement("div");
+        frame.className = "preview-frame";
+        const image = document.createElement("img");
+        image.className = "preview-image";
+        image.loading = "lazy";
+        image.alt = `${item.name} screenshot 1 of ${previews.length}`;
+        image.tabIndex = 0;
+        image.setAttribute("role", "button");
+        image.setAttribute("aria-label", `Enlarge ${image.alt}`);
+        image.addEventListener("click", () => openScreenshotLightbox(image.src, image.alt, image));
+        image.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); image.click(); }
+        });
+        frame.append(image);
+
+        const footer = document.createElement("div");
+        footer.className = "preview-footer";
+        const dots = document.createElement("div");
+        dots.className = "preview-dots";
+        const count = document.createElement("span");
+        count.className = "preview-count";
+        footer.append(dots, count);
+
+        const buttons = previews.map((preview, index) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "preview-dot";
+          dot.setAttribute("aria-label", `Show screenshot ${index + 1} of ${previews.length} for ${item.name}`);
+          dot.addEventListener("click", () => show(index));
+          dots.append(dot);
+          return dot;
+        });
+
+        const show = (index) => {
+          current = (index + previews.length) % previews.length;
+          image.src = previews[current].src;
+          image.alt = `${item.name} screenshot ${current + 1} of ${previews.length}`;
+          image.setAttribute("aria-label", `Enlarge ${image.alt}`);
+          count.textContent = `${current + 1} / ${previews.length}`;
+          buttons.forEach((button, buttonIndex) => button.setAttribute("aria-current", String(buttonIndex === current)));
+        };
+
+        if (previews.length > 1) {
+          const previous = document.createElement("button");
+          previous.type = "button";
+          previous.className = "preview-arrow prev";
+          previous.setAttribute("aria-label", `Previous ${item.name} screenshot`);
+          previous.textContent = "‹";
+          previous.addEventListener("click", () => show(current - 1));
+          const next = document.createElement("button");
+          next.type = "button";
+          next.className = "preview-arrow next";
+          next.setAttribute("aria-label", `Next ${item.name} screenshot`);
+          next.textContent = "›";
+          next.addEventListener("click", () => show(current + 1));
+          frame.append(previous, next);
+        }
+        carousel.append(frame, footer);
+        show(0);
+        return carousel;
+      }
+
       function renderCard(item, index) {
         const article = document.createElement("article"); article.className = "card"; article.style.animationDelay = `${Math.min(index, 12) * 24}ms`;
         const icon = item.icon || placeholderDataUrl;
         const rows = metadataRows(item).map(([key, value]) => `<div class="detail"><span>${escapeHtml(key)}</span><span>${escapeHtml(valueText(value))}</span></div>`).join("");
-        article.innerHTML = `<div class="card-top"><div class="identity"><img class="icon" src="${escapeHtml(icon)}" alt="" loading="lazy" /><div><h2>${escapeHtml(item.name)}</h2><div class="card-id mono">${escapeHtml(item.id || "")}</div></div></div><span class="version mono">v${escapeHtml(valueText(item.version).replace(/^v/i, ""))}</span></div><div class="card-body"><p class="description">${escapeHtml(item.description || "No description available.")}</p><div class="meta"><span class="chip"><b>${escapeHtml(typeLabel(item.type))}</b></span><span class="chip">${escapeHtml(item.contentLanguage)}</span><span class="chip">${escapeHtml(item.language)}</span>${item.manifestLoaded ? '<span class="chip">manifest ✓</span>' : '<span class="chip">catalog data</span>'}</div><div class="details">${rows}</div></div><div class="card-footer"><a class="action" href="${escapeHtml(item.manifestURI || "#")}" target="_blank" rel="noopener">Manifest ↗</a>${item.website ? `<a class="action" href="${escapeHtml(item.website)}" target="_blank" rel="noopener">Website ↗</a>` : ""}<button class="action install" type="button">Install</button></div>`;
+        const tags = item.tags.map(tag => `<span class="chip tag-chip" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</span>`).join("");
+        article.innerHTML = `<div class="card-top"><div class="identity"><img class="icon" src="${escapeHtml(icon)}" alt="" loading="lazy" /><div><h2>${escapeHtml(item.name)}</h2><div class="card-id mono">${escapeHtml(item.id || "")}</div></div></div><span class="version mono">v${escapeHtml(valueText(item.version).replace(/^v/i, ""))}</span></div><div class="card-body"><p class="description">${escapeHtml(item.description || "No description available.")}</p><div class="meta"><span class="chip"><b>${escapeHtml(typeLabel(item.type))}</b></span><span class="chip">${escapeHtml(item.contentLanguage)}</span><span class="chip">${escapeHtml(item.language)}</span>${item.manifestLoaded ? '<span class="chip">manifest ✓</span>' : '<span class="chip">catalog data</span>'}${tags}</div><div class="details">${rows}</div></div><div class="card-footer"><a class="action" href="${escapeHtml(item.manifestURI || "#")}" target="_blank" rel="noopener">Manifest ↗</a>${item.website ? `<a class="action" href="${escapeHtml(item.website)}" target="_blank" rel="noopener">Website ↗</a>` : ""}<button class="action install" type="button">Install</button></div>`;
+        const previewCarousel = renderPreviewCarousel(item);
+        if (previewCarousel) article.insertBefore(previewCarousel, article.querySelector(".card-body"));
         const image = article.querySelector("img"); image.addEventListener("error", () => { image.src = placeholderDataUrl; });
         article.querySelector(".install").addEventListener("click", () => installExtension(item, article.querySelector(".install")));
         return article;
@@ -235,15 +373,16 @@
           const catalog = await response.json(); const rawItems = Array.isArray(catalog) ? catalog : Object.values(catalog).flat().filter(value => value && typeof value === "object");
           $("#data-status").textContent = `Loading ${rawItems.length} manifests…`;
           state.items = await Promise.all(rawItems.map(async item => enrichItem(item, await getManifest(item))));
-          const authors = [...new Set(state.items.map(item => item.author).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-          const languages = [...new Set(state.items.map(item => item.contentLanguage).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-          updateSelect($("#author-filter"), authors, "All authors"); updateSelect($("#language-filter"), languages, "All languages");
+          const authors = [...new Set(state.items.flatMap(item => authorNames(item.author)))].sort((a, b) => a.localeCompare(b));
+          const languages = [...new Set(state.items.map(item => normalizeLanguage(item.contentLanguage)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+          const tags = [...new Set([...marketplaceTags, ...state.items.flatMap(item => item.tags)])];
+          updateSelect($("#author-filter"), authors, "All authors"); updateSelect($("#language-filter"), languages, "All languages"); updateSelect($("#tag-filter"), tags, "All tags");
           $("#data-status").textContent = `${state.items.length} extensions · ${state.items.filter(item => item.manifestLoaded).length} manifests parsed`;
           render();
         } catch (error) { console.error(error); $("#data-status").textContent = "Could not load marketplace/main.json"; $("#extension-grid").innerHTML = `<div class="empty"><strong>Could not load the catalog.</strong>Try refreshing the page.</div>`; }
       }
 
-      function resetFilters() { state.query = ""; state.author = ""; state.language = ""; $("#search").value = ""; $("#author-filter").value = ""; $("#language-filter").value = ""; render(); }
+      function resetFilters() { state.query = ""; state.author = ""; state.language = ""; state.tag = ""; $("#search").value = ""; $("#author-filter").value = ""; $("#language-filter").value = ""; $("#tag-filter").value = ""; render(); }
       function openSettings() { const values = settingValues(); $("#setting-uri").value = values.uri; $("#setting-port").value = values.port; $("#settings-modal").classList.remove("hidden"); $("#setting-uri").focus(); }
       function closeSettings() { $("#settings-modal").classList.add("hidden"); }
       const menuButton = $("#menu-button");
@@ -256,11 +395,14 @@
         $("#search").addEventListener("input", event => { state.query = event.target.value; render(); });
         $("#author-filter").addEventListener("change", event => { state.author = event.target.value; render(); });
         $("#language-filter").addEventListener("change", event => { state.language = event.target.value; render(); });
+        $("#tag-filter").addEventListener("change", event => { state.tag = event.target.value; render(); });
         $("#clear-filters").addEventListener("click", resetFilters);
         $("#settings-btn").addEventListener("click", openSettings); $("#settings-close").addEventListener("click", closeSettings); $("#settings-cancel").addEventListener("click", closeSettings);
         $("#settings-save").addEventListener("click", () => { localStorage.setItem("seanime_uri", $("#setting-uri").value.trim() || DEFAULT_URI); localStorage.setItem("seanime_port", $("#setting-port").value.trim() || DEFAULT_PORT); closeSettings(); showToast("Install settings saved"); });
         $("#settings-modal").addEventListener("click", event => { if (event.target.id === "settings-modal") closeSettings(); });
-        document.addEventListener("keydown", event => { if (event.key === "Escape") closeSettings(); });
+        $("#lightbox-close").addEventListener("click", closeScreenshotLightbox);
+        $("#screenshot-lightbox").addEventListener("click", event => { if (event.target.id === "screenshot-lightbox") closeScreenshotLightbox(); });
+        document.addEventListener("keydown", event => { if (event.key === "Escape") { closeScreenshotLightbox(); closeSettings(); } });
         loadCatalog();
       });
     </script>
