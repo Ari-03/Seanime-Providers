@@ -45,7 +45,7 @@ func TestGoBackedEpisodeTypes(t *testing.T) {
 	}
 	run(`
 const memory = new Map(), transient = new Map(), handlers = {}, hooks = {};
-const errors = [];
+const errors = [], toasts = [], refs = [];
 const noop = () => {};
 const state = value => ({get: () => value, set: v => {value = v}});
 const $storage = {get: k => memory.get(k), set: (k,v) => memory.set(k,v), remove: k => memory.delete(k), keys: () => [...memory.keys()]};
@@ -58,17 +58,24 @@ const $app = new Proxy({invalidateClientQuery: noop}, {get: (target,key) => targ
 const $database = {localFiles: {getAll: () => files}, autoDownloaderRules: {getAll: () => [{mediaId: 2, comparisonTitle: 'Fixture'}]}};
 const $ui = {register: fn => fn({
  newTray: () => ({onOpen: noop, render: noop, updateBadge: noop}),
- state, fieldRef: v => ({current:v, onValueChange:noop, setValue:noop}),
+ state, fieldRef: v => { const ref = {current:v, onValueChange:noop, setValue: x => {ref.current = x}}; refs.push(ref); return ref },
  setTimeout: () => noop, setInterval: () => noop,
  registerEventHandler: (name, fn) => {handlers[name] = fn},
- toast: {info:noop, warning:noop, success:noop, error: (...v) => errors.push(v.join(' '))},
+ toast: {info:noop, warning:noop, success: v => toasts.push('ok ' + v), error: v => toasts.push('err ' + v)},
  anime: {
   clearEpisodeCollectionCache: noop,
   getEpisodeCollection: async () => ({hasMappingError: false, episodes}),
   getAnimeMetadata: async () => ({mappings: {anidbId: 123}})
  },
- fetch: async url => ({ok:true, status:200, json: () => url.includes('/AniDB/') ? {IDs:{ID:456}} : {List:[{Size:1,AniDB:{Type:'Episode',EpisodeNumber:1}},{Size:1,AniDB:{Type:'Special',EpisodeNumber:1}},{Size:1,AniDB:{Type:'Episode',EpisodeNumber:2}}]}})
+ fetch: async (url, opts) => respond(url, opts)
 })};
+// A healthy Shoko 6.0.1. Tests swap respond to simulate other server answers.
+const healthy = url => ({ok:true, status:200, json: () =>
+ url.includes('/AniDB/') ? {IDs:{ID:456}} :
+ url.includes('/Init/Version') ? {Server:{Version:'6.0.1'}} :
+ {List:[{Size:1,AniDB:{Type:'Episode',EpisodeNumber:1}},{Size:1,AniDB:{Type:'Special',EpisodeNumber:1}},{Size:1,AniDB:{Type:'Episode',EpisodeNumber:2}}]}});
+const status = code => ({ok:false, status:code, headers:{}, json: () => ({})});
+let respond = healthy;
 $storage.set('config', {enabled:true,hideFromUi:false,shokoEnabled:true,shokoUrl:'http://fixture',shokoApiKey:'fixture',shokoIntervalMin:15});
 `)
 	run(string(payload))
@@ -87,6 +94,43 @@ $storage.set('config', {enabled:true,hideFromUi:false,shokoEnabled:true,shokoUrl
 			t.Fatalf("Shoko did not map the main episode correctly: %v %v; %v", v, err, summary)
 		}
 	})
+	// Each case resets the stored lookup for the fixture rule's anime and resolves it again
+	expect := func(t *testing.T, check string) {
+		t.Helper()
+		v, err := vm.RunString(check)
+		if err != nil || !v.ToBoolean() {
+			got, _ := vm.RunString(`JSON.stringify({lookup: $storage.get('shoko-map:2'), toasts})`)
+			t.Fatalf("%s: %v %v; %v", check, v, err, got)
+		}
+	}
+	t.Run("series hidden by restricted tags is absent", func(t *testing.T) {
+		run(`$storage.remove('shoko-map:2'); respond = url => url.includes('/AniDB/') ? status(403) : healthy(url); handlers['sync-now']();`)
+		expect(t, `$storage.get('shoko-map:2').status === 'absent' && $storage.get('shoko-map:2').reason.includes('restricted tags')`)
+	})
+	t.Run("API v3 turned off is an error, not absent", func(t *testing.T) {
+		run(`$storage.remove('shoko-map:2'); respond = () => status(404); handlers['sync-now']();`)
+		expect(t, `$storage.get('shoko-map:2').status === 'error' && $storage.get('shoko-map:2').reason.includes('API v3')`)
+	})
+	t.Run("test connection reports the version", func(t *testing.T) {
+		run(`toasts.length = 0; respond = healthy; handlers['test-shoko']();`)
+		expect(t, `toasts.includes('ok Connected to Shoko 6.0.1, the API key works')`)
+	})
+	t.Run("test connection catches API v3 turned off", func(t *testing.T) {
+		run(`toasts.length = 0; respond = () => status(404); handlers['test-shoko']();`)
+		expect(t, `toasts.length === 1 && toasts[0].startsWith('err') && toasts[0].includes('API v3')`)
+	})
+	t.Run("login needs a username", func(t *testing.T) {
+		run(`toasts.length = 0; respond = healthy; handlers['shoko-login']();`)
+		expect(t, `toasts.includes('err enter your Shoko username first')`)
+	})
+	t.Run("login lockout says how long to wait", func(t *testing.T) {
+		// The username field is the first empty text field the tray creates
+		run(`toasts.length = 0; refs.filter(r => r.current === '')[0].current = 'user';
+respond = url => url.endsWith('/api/auth') ? {...status(429), headers: {'Retry-After': '900'}} : healthy(url);
+handlers['shoko-login']();`)
+		expect(t, `toasts.some(v => v.startsWith('err') && v.includes('try again in 15 minute(s)'))`)
+	})
+	run(`respond = healthy;`)
 	t.Run("duplicate veto", func(t *testing.T) {
 		v, err := vm.RunString(`modules.ledger.saveConfig({...modules.ledger.config(),shokoEnabled:false}); let vetoed = false; hooks.onAutoDownloaderBestCandidateSelected({rule:{mediaId:1},episode:1,isSimulation:true,preventDefault:()=>{vetoed=true},next:noop}); vetoed`)
 		if err != nil || !v.ToBoolean() {

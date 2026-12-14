@@ -39,12 +39,16 @@ The ledger only ever grows. If you deliberately delete an episode and want it do
 
 ### Shoko (recommended for the Shoko + Jellyfin setup)
 
+Works with Shoko Server 5.3 and 6.x. On Shoko 6 use 6.0.1 or newer, since 6.0.0 could lose the links between files and episodes, and episodes Shoko cannot link to a file look missing to this plugin. Shoko's API v3 must stay on (it is by default).
+
 Open the tray icon:
 
 1. Turn on **Check Shoko for episodes it already has**.
 2. Enter the Shoko URL. The default is `http://127.0.0.1:8111`.
 3. Either paste an API key, or type your Shoko username and password and press **Get key**. The password is sent to Shoko once to create a key and is never stored.
-4. Press **Test connection**.
+4. Press **Test connection**. It shows the Shoko version it reached.
+
+The generated key shows up in Shoko's API key list as *Seanime Download Memory*. Deleting it there, or resetting the Shoko user's password, stops the sync until you get a new key. Shoko 6 locks logins for a while after repeated wrong passwords. Use a Shoko user without restricted tags: series hidden from that user are treated as not in Shoko.
 
 A sync runs as soon as Shoko is turned on, a moment after you paste or generate a key, a few seconds after Seanime starts, after every library scan, and on the interval you pick. Only anime with an Auto Downloader rule are checked, since those are the only ones the Auto Downloader can act on. The tray shows when the last sync ran and which anime were skipped.
 

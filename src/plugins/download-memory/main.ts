@@ -39,7 +39,8 @@
 //   ledger:<mediaId>    { title?, gen, episodes: { "<episode>": { source, recordedAt, torrentName? } } }
 //   shoko-map:<mediaId> Shoko lookup for one anime, tied to the Shoko URL. Three outcomes:
 //                         found   series ID plus AniDB->Seanime episode map, kept until the URL changes
-//                         absent  not in Shoko / no AniDB mapping, a fact, trusted for a few minutes
+//                         absent  not in Shoko / hidden from this Shoko user / no AniDB mapping,
+//                                 a fact, trusted for a few minutes
 //                         error   Shoko or Seanime could not answer, retried every couple of minutes.
 //                                 Until it succeeds the anime's downloads are deferred, not allowed
 //   shoko-last-sync     one-line summary of the last Shoko sync
@@ -184,7 +185,7 @@ interface LiveCacheEntry {
     failed?: boolean
 }
 
-// Shoko Server API v3 shapes (only the fields we read)
+// Shoko Server API v3 shapes (only the fields we read). Unchanged between Shoko 5.3 and 6.0.1.
 interface ShokoSeries {
     IDs?: { ID?: number }
 }
@@ -199,11 +200,16 @@ interface ShokoList<T> {
     List?: T[]
 }
 
+// GET /api/v3/Init/Version, read for the connection test
+interface ShokoVersion {
+    Server?: { Version?: string }
+}
+
 // The global fetch (hooks) and ctx.fetch (UI) both satisfy this
 type FetchLike = (
     url: string,
     options?: { method?: string; headers?: Record<string, string>; body?: string; timeout?: number },
-) => Promise<{ ok: boolean; status: number; json<T = unknown>(): T }>
+) => Promise<{ ok: boolean; status: number; headers?: Record<string, string>; json<T = unknown>(): T }>
 
 interface LedgerModule {
     config(): Config
@@ -673,8 +679,10 @@ function init() {
                     const now = config()
                     if (!shokoActive(now) || base(now) !== base(cfg) || now.shokoApiKey !== cfg.shokoApiKey)
                         return "failed"
+                    // 404: the series left Shoko. 403: Shoko hides it from this user (restricted
+                    // tags). Either way Shoko has no files to report, the same as an absent lookup.
                     let keys: AniDBEpisodeKey[] = []
-                    if (res.status !== 404) {
+                    if (res.status !== 404 && res.status !== 403) {
                         if (!res.ok) throw new Error(`Shoko returned ${res.status}`)
                         keys = shoko.anidbKeysWithFiles(res.json<ShokoList<ShokoEpisode>>().List || [])
                     }
@@ -1069,18 +1077,35 @@ function init() {
             }
         }
 
+        // Shoko answered 403: the key is fine, but this user's restricted tags hide the series
+        class ShokoHidden extends Error {
+            constructor() {
+                super("Shoko hides this series from your user (restricted tags)")
+            }
+        }
+
         // Returns undefined on 404 so callers can treat "not in Shoko" as a normal case
         async function shokoGet<T>(snap: Config, path: string): Promise<T | undefined> {
             const res = await shoko.request(ctx.fetch, snap, path)
             assertSettingsUnchanged(snap)
             if (res.status === 404) return undefined
-            if (res.status === 401 || res.status === 403) throw new Error("Shoko rejected the API key")
+            if (res.status === 401) throw new Error("Shoko rejected the API key")
+            if (res.status === 403) throw new ShokoHidden()
             if (!res.ok) throw new Error(`Shoko returned ${res.status} for ${path}`)
             return res.json<T>()
         }
 
-        // Exchanges a username and password for a permanent API key
+        // A 404 only means "not in Shoko" while API v3 itself answers. Shoko 6 can turn v3 off
+        // (Web.EnableAPIv3), and then every v3 route returns 404.
+        async function assertApiV3(snap: Config) {
+            const page = await shokoGet<ShokoList<ShokoSeries>>(snap, "/api/v3/Series?pageSize=1&page=1")
+            if (!page) throw new Error("Shoko's API v3 is turned off (Web.EnableAPIv3 in Shoko's settings)")
+        }
+
+        // Exchanges a username and password for a permanent API key. Shoko's default user has an
+        // empty password, so only the username is required.
         async function shokoLogin(user: string, pass: string): Promise<string> {
+            if (!user.trim()) throw new Error("enter your Shoko username first")
             const url = shoko.base(cfg)
             const res = await ctx.fetch(url + "/api/auth", {
                 method: "POST",
@@ -1090,6 +1115,14 @@ function init() {
             })
             if (shoko.base(cfg) !== url) throw new Error("the Shoko URL changed while logging in, try again")
             if (res.status === 401) throw new Error("Shoko rejected the username or password")
+            // Shoko 6 locks logins for a while after repeated failures and says for how long
+            if (res.status === 429) {
+                const headers = res.headers || {}
+                const name = Object.keys(headers).filter((key) => key.toLowerCase() === "retry-after")[0]
+                const minutes = Math.ceil(Number(name ? headers[name] : 0) / 60)
+                const wait = minutes > 0 ? `in ${minutes} minute(s)` : "later"
+                throw new Error(`Shoko locked logins after too many failed attempts, try again ${wait}`)
+            }
             if (!res.ok) throw new Error(`Shoko login failed (${res.status})`)
             const key = res.json<{ apikey?: string }>().apikey
             if (!key) throw new Error("Shoko did not return an API key")
@@ -1144,9 +1177,17 @@ function init() {
                     if (!anidbId) {
                         absent = "no AniDB mapping in Seanime's metadata"
                     } else {
-                        const series = await shokoGet<ShokoSeries>(snap, `/api/v3/Series/AniDB/${anidbId}/Series`)
-                        seriesId = (series && series.IDs && series.IDs.ID) || 0
-                        if (!seriesId) absent = "not in Shoko"
+                        try {
+                            const series = await shokoGet<ShokoSeries>(snap, `/api/v3/Series/AniDB/${anidbId}/Series`)
+                            seriesId = (series && series.IDs && series.IDs.ID) || 0
+                            if (!seriesId) {
+                                await assertApiV3(snap)
+                                absent = "not in Shoko"
+                            }
+                        } catch (err) {
+                            if (!(err instanceof ShokoHidden)) throw err
+                            absent = err.message
+                        }
                     }
                 }
                 if (absent) {
@@ -1281,8 +1322,17 @@ function init() {
         ctx.registerEventHandler("test-shoko", async () => {
             try {
                 if (!cfg.shokoUrl || !cfg.shokoApiKey) throw new Error("fill in the URL and API key first")
-                await shokoGet<unknown>(snapshotConfig(), "/api/v3/Series?pageSize=1&page=1")
-                ctx.toast.success("Shoko is reachable and the API key works")
+                const snap = snapshotConfig()
+                await assertApiV3(snap)
+                // The version is a nicety for troubleshooting, the test passes without it
+                let version = ""
+                try {
+                    const info = await shokoGet<ShokoVersion>(snap, "/api/v3/Init/Version")
+                    if (info && info.Server && info.Server.Version) version = " " + info.Server.Version
+                } catch (err) {
+                    console.error("download-memory: could not read the Shoko version", err)
+                }
+                ctx.toast.success(`Connected to Shoko${version}, the API key works`)
                 syncShoko(false)
             } catch (err) {
                 ctx.toast.error("Shoko test failed: " + errMsg(err))
